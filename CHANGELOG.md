@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- 由 GitHub Actions 以 npm trusted publishing（OIDC）发布，附带 provenance；插件行为与 0.1.0 相同，用于验证 CI 可信发布流程。
+
 ## 0.1.0
 
 首个版本。
