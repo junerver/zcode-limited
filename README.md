@@ -43,7 +43,23 @@ magpie plugin options zcode-limited '{"peakEnabled": true}'
 npm test        # node --test，10 个用例：时段边界、星期过滤、开关、两个钩子
 ```
 
-发布：推送 `v*` 标签触发 GitHub Actions，用 npm trusted publishing（OIDC）以仓库身份发布，自动附带 provenance。
+## 发布（维护者）
+
+首次发布需要一个传统凭据（npm 可信发布要求包已存在才能绑定）：
+
+```sh
+npm login
+npm publish --otp=<验证码>
+```
+
+随后在该包的 **Settings → Trusted publishing** 绑定 GitHub 仓库 `junerver/zcode-limited`
+与 workflow `publish.yml`（Environment 留空）。绑定后，打 tag 即由 CI 发布：
+
+```sh
+git tag v0.1.1 && git push origin v0.1.1
+```
+
+CI 用 OIDC 换取短期凭据，`npm publish --provenance` 自动附带 provenance 与构建来源。
 
 ## License
 
